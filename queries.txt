@@ -1,0 +1,264 @@
+for shell working ....................
+>python manage.py shell
+>>stu = student(name = "hamza",age = 12 , email = "hamza@gmail.com",address = "gew" , )
+>>> stu
+<student: student object (None)>
+>>> stu.save()
+>>> stu.objects.all()
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\Hamza\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 186, in __get__
+    raise AttributeError(
+AttributeError: Manager isn't accessible via student instances
+>>> stu
+<student: student object (1)>
+>>> student.objects.all()
+<QuerySet [<student: student object (1)>]>
+>>> student.objects.all()[0] 
+<student: student object (1)>
+>>> student.objects.all()[0].name
+'hamza'
+>>> student.objects.all()[0].address
+'gew'
+>>> exit
+Use exit() or Ctrl-Z plus Return to exit
+>>> exit()
+PS C:\Users\Hamza\Desktop\lastdjnago> python .\manage.py shell
+Python 3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+(InteractiveConsole)
+>>> from .models import student
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+KeyError: "'__name__' not in globals"
+>>> from .models import *      
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+KeyError: "'__name__' not in globals"
+>>> from home.utils  import * 
+>>> run_this_function()
+
+function executed
+>>> from home.utils  import *
+>>> student.object.all()[0].id
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+AttributeError: type object 'student' has no attribute 'object'. Did you mean: 'objects'?
+>>> student.objects.all()[0].id 
+1
+>>> exit()
+PS C:\Users\Hamza\Desktop\lastdjnago> python .\manage.py makemigrations
+Migrations for 'home':
+  home\migrations\0003_car_delete_product.py
+    - Create model Car
+    - Delete model Product
+PS C:\Users\Hamza\Desktop\lastdjnago> python .\manage.py migrate       
+Operations to perform:
+  Apply all migrations: admin, auth, contenttypes, home, sessions
+Running migrations:
+  Applying home.0003_car_delete_product... OK
+PS C:\Users\Hamza\Desktop\lastdjnago> python .\manage.py shell
+Python 3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+(InteractiveConsole)
+>>> from home.models import *
+>>> car = Car()
+>>> car.save()
+>>> car = Car(name = "civic" , speed = 110 ,)
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\Hamza\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\base.py", line 567, in __init__
+    raise TypeError(
+TypeError: Car() got unexpected keyword arguments: 'name'
+>>> car = Car(car_name = "civic" , speed = 110 ,) 
+>>> car.save()
+>>> car
+<Car: Car object (2)>
+>>> car = Car(car_name = "xuv700" , speed = 150 ,) 
+>>> car.save()
+>>> car = Car(car_name = "odi" , speed = 120 ,)   
+>>> car.save()
+>>> car_dict = {"car_name" : "alto",
+... "speed" : 50,}
+>>> car_dict
+{'car_name': 'alto', 'speed': 50}
+>>> car.objects.creat(car_dict) 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\Hamza\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 186, in __get__
+    raise AttributeError(
+AttributeError: Manager isn't accessible via Car instances
+>>> car.objects.create(car_dict) 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\Hamza\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 186, in __get__
+    raise AttributeError(
+AttributeError: Manager isn't accessible via Car instances
+>>> car.objects.create("car_dict") 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\Hamza\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 186, in __get__
+    raise AttributeError(
+AttributeError: Manager isn't accessible via Car instances
+>>> car_dict
+{'car_name': 'alto', 'speed': 50}
+>>> car.objects.create(**car_dict) 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\Hamza\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 186, in __get__
+    raise AttributeError(
+AttributeError: Manager isn't accessible via Car instances
+>>> Car.objects.create(**car_dict) 
+<Car: Car object (5)>
+>>> cars = Car.objects.all()
+>>> cars
+<QuerySet [<Car: Car object (1)>, <Car: Car object (2)>, <Car: Car object (3)>, <Car: Car object (4)>, <Car: Car object (5)>]>
+>>> exit()
+PS C:\Users\Hamza\Desktop\lastdjnago> python .\manage.py shell
+Python 3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+(InteractiveConsole)
+>>> from home.models import *
+>>> cars = Car.objects.all()
+>>> cars
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\Hamza\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 377, in __repr__
+    return "<%s %r>" % (self.__class__.__name__, data)
+                                                 ^^^^ 
+  File "C:\Users\Hamza\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\base.py", line 588, in __repr__
+    return "<%s: %s>" % (self.__class__.__name__, self)
+                                                  ^^^^
+  File "C:\Users\Hamza\Desktop\lastdjnago\home\models.py", line 16, in __str__
+    return self.car_speed
+           ^^^^^^^^^^^^^^
+AttributeError: 'Car' object has no attribute 'car_speed'
+>>> cars
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\Hamza\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 377, in __repr__
+    return "<%s %r>" % (self.__class__.__name__, data)
+                                                 ^^^^ 
+  File "C:\Users\Hamza\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\base.py", line 588, in __repr__
+    return "<%s: %s>" % (self.__class__.__name__, self)
+                                                  ^^^^
+  File "C:\Users\Hamza\Desktop\lastdjnago\home\models.py", line 16, in __str__
+    return self.car_speed
+           ^^^^^^^^^^^^^^
+AttributeError: 'Car' object has no attribute 'car_speed'
+>>> cars
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\Hamza\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 377, in __repr__
+    return "<%s %r>" % (self.__class__.__name__, data)
+                                                 ^^^^ 
+  File "C:\Users\Hamza\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\base.py", line 588, in __repr__
+    return "<%s: %s>" % (self.__class__.__name__, self)
+                                                  ^^^^
+  File "C:\Users\Hamza\Desktop\lastdjnago\home\models.py", line 16, in __str__
+    return self.speed
+           ^^^^^^^^^^^
+AttributeError: 'Car' object has no attribute 'car_speed'
+>>> exit
+Use exit() or Ctrl-Z plus Return to exit
+>>> ^Z
+
+now exiting InteractiveConsole...
+PS C:\Users\Hamza\Desktop\lastdjnago> python .\manage.py shell
+Python 3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+(InteractiveConsole)
+>>> from home.models import *
+>>> cars = Car.objects.all()
+>>> cars
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "C:\Users\Hamza\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 377, in __repr__
+    return "<%s %r>" % (self.__class__.__name__, data)
+                                                 ^^^^ 
+  File "C:\Users\Hamza\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\base.py", line 588, in __repr__
+    return "<%s: %s>" % (self.__class__.__name__, self)
+                                                  ^^^^
+TypeError: __str__ returned non-string (type int)     
+>>> exit()
+PS C:\Users\Hamza\Desktop\lastdjnago> python .\manage.py shell
+Python 3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+(InteractiveConsole)
+>>> cars = Car.objects.all()
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+NameError: name 'Car' is not defined
+>>> cars = Car.objects.all()
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+NameError: name 'Car' is not defined
+>>> from home.models import *
+>>> cars = Car.objects.all()  
+>>> cars
+<QuerySet [<Car: >, <Car: civic>, <Car: xuv700>, <Car: odi>, <Car: alto>]>
+>>> for car in cars :
+... print("car name is {car.car_name} with high speed of {car.speed}")
+  File "<console>", line 2
+    print("car name is {car.car_name} with high speed of {car.speed}")
+    ^^^^^
+IndentationError: expected an indented block after 'for' statement on line 1
+>>> print(f"car name is {car.car_name} with high speed of {car.speed}") 
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+NameError: name 'car' is not defined. Did you mean: 'Car'?
+>>> for car in cars :                                 
+... print(f"car name is {car.car_name} with high speed of {car.speed}") 
+  File "<console>", line 2
+    print(f"car name is {car.car_name} with high speed of {car.speed}")
+    ^^^^^
+IndentationError: expected an indented block after 'for' statement on line 1
+>>>     print(f"car name is {car.car_name} with high speed of {car.speed}") 
+  File "<console>", line 1
+        print(f"car name is {car.car_name} with high speed of {car.speed}")
+    ^
+IndentationError: unexpected indent
+>>> for car in cars :                                 
+... print(f"car name is {car.car_name} with high speed of {car.speed}")
+  File "<console>", line 2
+    print(f"car name is {car.car_name} with high speed of {car.speed}")
+    ^^^^^
+IndentationError: expected an indented block after 'for' statement on line 1
+>>> for car in cars :                                 
+... :   print(f"car name is {car.car_name} with high speed of {car.speed}") 
+  File "<console>", line 2
+    :   print(f"car name is {car.car_name} with high speed of {car.speed}")
+    ^
+IndentationError: expected an indented block after 'for' statement on line 1
+>>> for car in cars:
+... :   print(car.car_name)
+  File "<console>", line 2
+    :   print(car.car_name)
+    ^
+IndentationError: expected an indented block after 'for' statement on line 1
+>>> for car in cars:                                  
+...     print(car.car_name()
+... )
+...
+Traceback (most recent call last):
+  File "<console>", line 2, in <module>
+TypeError: 'str' object is not callable
+>>> for car in cars:
+...     print(car.car_name)
+...
+
+civic
+xuv700
+odi
+alto
+>>> for car in cars:
+...     print(f"the car name is {car.car_name} with speed of {car.speed}")
+...
+the car name is  with speed of 50
+the car name is civic with speed of 110
+the car name is xuv700 with speed of 150
+the car name is odi with speed of 120
+the car name is alto with speed of 50
+>>> cars = Car.objects.all()
+>> Car.objects.get(id = 1)
+>> Car.objects.filter(id = 1)        
